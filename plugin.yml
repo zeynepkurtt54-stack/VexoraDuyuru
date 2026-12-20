@@ -1,0 +1,11 @@
+name: VexoraDuyuru
+version: 1.0
+main: com.yusuf.vexoraduyuru.DuyuruPlugin
+api-version: "1.21"
+commands:
+  duyuru:
+    description: Sunucuya mavi renkli duyuru gonderir
+    usage: /duyuru <mesaj>
+    permission: vexora.duyuru
+    permission-message: Bu komutu kullanma yetkin yok.
+    
