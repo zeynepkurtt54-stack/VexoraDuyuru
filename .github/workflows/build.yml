@@ -1,0 +1,29 @@
+name: Build Spigot Plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo kodunu cek
+        uses: actions/checkout@v4
+
+      - name: Java 21 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Maven ile JAR derle
+        run: mvn -B package
+
+      - name: JAR dosyasini Artifact olarak yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: VexoraDuyuru-jar
+          path: target/VexoraDuyuru.jar
